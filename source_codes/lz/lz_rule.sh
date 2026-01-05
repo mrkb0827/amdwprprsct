@@ -132,7 +132,7 @@ DISPLAY_CMD_LIST="cmd"
 DISPLAY_CMD_HELP="help"
 
 ## 系统记录文件名
-SYSLOG="SYSLOG="$(nvram get log_path)/syslog.log"
+SYSLOG="$(nvram get log_path)/syslog.log"
 
 ## 日期时间自定义格式显示
 lzdate() { date +"%F %T"; }
