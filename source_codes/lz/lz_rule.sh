@@ -1,5 +1,5 @@
 #!/bin/sh
-# lz_rule.sh v4.7.4
+# lz_rule.sh v4.7.7
 # By LZ 妙妙呜 (larsonzhang@gmail.com)
 
 # 本软件采用CIDR（无类别域间路由，Classless Inter-Domain Routing）技术，是一个在Internet上创建附加地
@@ -88,7 +88,7 @@
 ## -------------全局数据定义及初始化-------------------
 
 ## 版本号
-LZ_VERSION=v4.7.4
+LZ_VERSION=v4.7.7
 
 ## 关闭系统ASD进程
 ## 0--启用（缺省）；非0--停用
@@ -240,7 +240,11 @@ REGEX_SED_IPV4_NET_SPL='\([0-9]\{1,3\}[\.]\)\{3\}[0-9]\{1,3\}\([\/][0-9]\{1,2\}\
 REGEX_SED_IPV4="$( echo "${REGEX_IPV4}" | sed 's/[(){}|+?]/\\&/g' )"
 
 # IPv6地址正则表达式（不含掩码0）
-REGEX_IPV4_NET_V6="(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:([0-9a-fA-F]{1,4})|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{1,4}){0,4}%[0-9a-zA-Z]+|::(ffff(:0{1,4})?:)?${REGEX_IPV4}|([0-9a-fA-F]{1,4}:){1,4}:${REGEX_IPV4})([\/]([1-9]|([1-9]|1[0-1])[0-9]|12[0-8]))?"
+REGEX_IPV6_NET='(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:([0-9a-fA-F]{1,4})'
+REGEX_IPV6_NET="${REGEX_IPV6_NET}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}"
+REGEX_IPV6_NET="${REGEX_IPV6_NET}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}"
+REGEX_IPV6_NET="${REGEX_IPV6_NET}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{1,4}){0,4}%[0-9a-zA-Z]+"
+REGEX_IPV6_NET="${REGEX_IPV6_NET}|::(ffff(:0{1,4})?:)?${REGEX_IPV4}|([0-9a-fA-F]{1,4}:){1,4}:${REGEX_IPV4})([\/]([1-9]|([1-9]|1[0-1])[0-9]|12[0-8]))?"
 
 [ "${PROJECT_FILENAME}" != "lz_rule.sh" ] && {
     {
@@ -645,6 +649,9 @@ lz_project_file_management() {
     if [ -f "${PATH_CONFIGS}/lz_protocols.txt" ]; then
         grep -qEo '[l][z][\_]' "${PATH_CONFIGS}/lz_protocols.txt" 2> /dev/null && \
         rm -f "${PATH_CONFIGS}/lz_protocols.txt" > /dev/null 2>&1
+    fi
+    if [ -f "${PATH_DATA}/lz_crtc_cidr.txt" ]; then
+        rm -f "${PATH_DATA}/lz_crtc_cidr.txt" > /dev/null 2>&1
     fi
 
     return "0"
