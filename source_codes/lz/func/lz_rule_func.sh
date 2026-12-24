@@ -1915,9 +1915,9 @@ if [ "\${dl_succeed}" = "1" ]; then
                 rm -f "${PATH_TMP_DATA}/lz_\${isp_file_name}" > /dev/null 2>&1
             fi
         done
-        find "${PATH_TMP_DATA}" -name "lz_*_cidr.txt" -exec test -s {} \\; -print0 2> /dev/null | sort -z | tr '\\0' '\\n' \\
+        find "${PATH_TMP_DATA}" -name "lz_*_cidr.txt" -exec test -s {} \\; -print0 2> /dev/null | tr '\\0' '\\n' | sort \\
             | awk -v header="\$(lzdate) [\$\$]:" 'NF > 0 {str = \$1; gsub(/^.*\\//, "", str); print header,str}' | tee -ai "${SYSLOG}" 2> /dev/null
-        file_total="\$( find "${PATH_TMP_DATA}" -name "lz_*_cidr.txt" -exec test -s {} \\; -print0 2> /dev/null | awk 'END{print NR}' )"
+        file_total="\$( find "${PATH_TMP_DATA}" -name "lz_*_cidr.txt" -exec test -s {} \\; -print0 2> /dev/null | tr '\\0' '\\n' | awk 'NF{n++} END{print n+0}' )"
         echo "\$(lzdate)" [\$\$]: The total number of files downloaded for LZ "${LZ_VERSION}" is "\${file_total}". | tee -ai "${SYSLOG}" 2> /dev/null
         if [ "\${file_total}" -ge "\$(( ${ISP_TOTAL} + 1 ))" ]; then
             dl_succeed="1"
